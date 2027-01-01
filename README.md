@@ -2,10 +2,11 @@
 
 Short-form comedy cartoon "ลาออกพรุ่งนี้", starring พี่นิ่ง.
 
-- `videos/` finished episodes and the EP.7 2D animatic
+- `videos/` finished episodes (`phi-ning-ep07-2d.mp4` is the animated 2D EP.7) and the EP.7 2D animatic
 - `boards/` storyboards
 - `covers/` episode covers
 - `profile/` channel profile pictures
+- `prompts/` story-writing prompt
 - `source/` scripts, drawings, voice takes and sound mixing, one folder per episode
 
 ## Source notes
