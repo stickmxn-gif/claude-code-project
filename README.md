@@ -7,6 +7,7 @@ Short-form comedy cartoon "ลาออกพรุ่งนี้", starring �
 - `covers/` episode covers
 - `profile/` channel profile pictures
 - `prompts/` story-writing prompt
+- `skills/` the motion and style skill as a zip (unpacked in `.claude/skills/`)
 - `source/` scripts, drawings, voice takes and sound mixing, one folder per episode
 
 ## Source notes
