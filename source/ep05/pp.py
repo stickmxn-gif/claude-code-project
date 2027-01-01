@@ -1,0 +1,17 @@
+s=open('site/index.html').read()
+def r(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a);s=s.replace(a,b)
+r('มันแดกชานมมึง สตอรี่บอร์ด 3D','ถอนหายใจแล้วตัวลอย สตอรี่บอร์ด 3D')
+r('about a stolen bubble tea. Ten toon-shaded','about a world where every sigh makes you float. Fifteen toon-shaded')
+r('<h1>มันแดกชานมมึง</h1>','<h1>ถ้าถอนหายใจแล้วตัวลอย</h1>')
+r('EP.4 ช่องลาออกพรุ่งนี้ · 10 ช็อต ประมาณ 32 วินาที','EP.5 ช่องลาออกพรุ่งนี้ · 15 ช็อต ประมาณ 62 วินาที')
+r('Array(10)','Array(15)')
+r('<div id="cap"></div>','<div id="vig"></div><div id="alt"></div><div id="cap"></div>')
+r('#msg{position','#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 45%,#070a1a99 115%)}#alt{position:absolute;left:14px;top:14px;color:#fff;background:#101528d9;border-radius:9px;padding:4px 12px;font-weight:600;font-size:17px;pointer-events:none}#alt:empty{display:none}\n#msg{position')
+r("$('cap').textContent=s.cap;","$('cap').textContent=s.cap;$('alt').textContent=s.alt;")
+r("o.maxDistance=13","o.maxDistance=16")
+open('site/index.html','w').write(s)
+t=open('sheet.py').read()
+t=t.replace('len(D)==10','len(D)==15').replace('in(0,1):','in(0,1,2):').replace('EP.4 มันแดกชานมมึง','EP.5 ถ้าถอนหายใจแล้วตัวลอย').replace('{p+1}/2','{p+1}/3').replace("cam'","cam:'").replace("r'cam:'","r\"cam\"") if 0 else t.replace('len(D)==10','len(D)==15').replace('in(0,1):','in(0,1,2):').replace('EP.4 มันแดกชานมมึง','EP.5 ถ้าถอนหายใจแล้วตัวลอย').replace('{p+1}/2','{p+1}/3')
+open('sheet.py','w').write(t)

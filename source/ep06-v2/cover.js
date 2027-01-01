@@ -1,0 +1,12 @@
+import * as THREE from 'three';
+import {SHOTS} from './shots.js';import {COL,M,G,at,box,cyl,person,label,V} from './kit.js';import {beats,pt,key,bg,office} from './fx.js';
+const {Y,N,R}=COL,PI=Math.PI;
+SHOTS.push({d:2,make(s){bg(s,'#2A0E1A',11,26);key(s,'#FFE0C0',1.9,[-2,7,9],'#B05A70',.55);office(s,{desks:0,win:0,ceil:0,deco:0,wall:'#7A2B3A',floor:'#5A2634'});
+ pt(s,'#FF4A3A',34,0,5.4,-2.2,10);pt(s,'#FFE2BE',12,0,2.9,5,7);
+ const put=(k,a)=>{const p=person(k);s.add(p);return beats(p,[[0,a]])},F=[],B=(x,y,z,w)=>s.add(at(box(w,y,1,'#4A2030',.02),x,y/2,z));
+ B(0,1.1,-2.6,9);B(0,.55,-1.4,9);s.add(at(box(40,24,.2,'#6E2434',.01,{cast:false}),0,8,-4.6));
+ [['a5','a7','boss','a9'],['a8','aunt','pal','a6'],['a1','a2','a3','a4']].forEach((r,k)=>r.forEach((n,i)=>F.push(put(n,{x:(i-1.5)*1.2,y:[1.1,.55,0][k],z:[-2.6,-1.4,-.2][k],turn:(1.5-i)*.14,lean:.08,nod:.12,e:k==2?'annoyed':'glare'}))));
+ const n=put('ning',{z:2.05,lean:.1,tilt:.07,hL:[-.5,1.15,.2],hR:[.25,1.68,.92],e:'huh'});
+ const m=G(new THREE.Mesh(new THREE.TorusGeometry(.36,.055,12,40),new THREE.MeshStandardMaterial({color:Y,roughness:.35})),new THREE.Mesh(new THREE.CircleGeometry(.35,40),new THREE.MeshBasicMaterial({color:'#FFFDF6'})),at(new THREE.Mesh(new THREE.CircleGeometry(.145,32),new THREE.MeshBasicMaterial({color:'#1B2440'})),-.03,.0,.01),at(new THREE.Mesh(new THREE.CircleGeometry(.045,20),new THREE.MeshBasicMaterial({color:'#fff'})),.02,.06,.02),at(new THREE.Mesh(new THREE.RingGeometry(.25,.28,30,1,.5,1.1),new THREE.MeshBasicMaterial({color:'#BFE4F7'})),0,0,.02),at(cyl(.05,.065,.62,'#6E452C'),0,-.68,0));
+ s.add(m);
+ return{env:.5,focus:6,lens:.05,cam:[[0,[0,2.5,8.4],[0,2.8,0],50,0],[1,[0,2.5,8.4],[0,2.8,0],50,0]],step(t){F.forEach(f=>f(t));n(t);at(m,.29,2.44,3.02,0,0,-.12)}}}});

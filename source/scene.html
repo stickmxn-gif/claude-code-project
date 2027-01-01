@@ -1,0 +1,106 @@
+<!DOCTYPE html><meta charset=utf-8><style>
+@font-face{font-family:M;font-weight:600;src:url(fnt/package/files/mitr-thai-600-normal.woff2);unicode-range:U+0E00-0E7F}
+@font-face{font-family:M;font-weight:600;src:url(fnt/package/files/mitr-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+body{margin:0;background:#A9CDBF}svg{display:block}text{font-family:M;font-weight:600}</style>
+<svg id=s width=1080 height=1920 viewBox="0 0 1080 1920"></svg>
+<script>
+const N='#25304A',Y='#F2B632',YD='#D9971F',MT='#A9CDBF',MD='#8DB8A8',R='#EF5B3F',C='#FFF6E3',SK='#F8CFA8',SD='#EBB088',HL='#3A4869';
+const S=`stroke="${N}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"`;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)},back=x=>{x=cl(x)-1;return 1+2.7*x*x*x+1.7*x*x};
+const g=(x,y,s,r,c)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${c}</g>`;
+const T=(x,y,z,t,f=C,o=N,w=18,e='')=>`<text x="${x}" y="${y}" font-size="${z}" text-anchor="middle" fill="${f}" stroke="${o}" stroke-width="${w}" stroke-linejoin="round" paint-order="stroke" ${e}>${t}</text>`;
+function mouth(o,w,x=0,y=128){ // o open 0..1, w width factor
+  if(o<.1)return `<path d="M${x-26*w} ${y} Q${x} ${y+3} ${x+26*w} ${y}" fill="none" ${S} stroke-width="8"/>`;
+  const W=30*w,H=8+34*o;
+  return `<clipPath id=mc><path d="M${x-W} ${y-6} Q${x} ${y-14} ${x+W} ${y-6} Q${x+W*.95} ${y+H} ${x} ${y+H} Q${x-W*.95} ${y+H} ${x-W} ${y-6}Z"/></clipPath><g clip-path="url(#mc)"><rect x="${x-60}" y="${y-30}" width=120 height=100 fill="#7A2430"/><ellipse cx="${x}" cy="${y+H+4}" rx="${W*.75}" ry="${H*.45}" fill="${R}"/><rect x="${x-60}" y="${y-30}" width=120 height="${26+4*o}" fill="#fff"/></g><path d="M${x-W} ${y-6} Q${x} ${y-14} ${x+W} ${y-6} Q${x+W*.95} ${y+H} ${x} ${y+H} Q${x-W*.95} ${y+H} ${x-W} ${y-6}Z" fill="none" ${S} stroke-width="7"/>`}
+function eye(x,lid,lx,ly){const y=22;
+  return `<clipPath id="e${x}"><rect x="${x-50}" y="${y-44+88*lid}" width=100 height="${Math.max(0,90-88*lid)}"/></clipPath>
+  <g clip-path="url(#e${x})"><ellipse cx="${x}" cy="${y}" rx=38 ry=42 fill="#fff"/><circle cx="${x+lx}" cy="${y+4+ly}" r=22 fill="${N}"/><circle cx="${x+lx+8}" cy="${y-2+ly}" r=7 fill="#fff"/></g>
+  <path d="M${x-40} ${y-44+88*lid+(lid>.9?-6:4)} Q${x} ${y-44+88*lid-(lid>.9?-10:4)} ${x+40} ${y-44+88*lid+(lid>.9?-6:4)}" fill="none" ${S} stroke-width=10 />`}
+function head(x,y,s,r,p={}){p={o:0,w:1,lid:.36,lx:0,ly:0,bl:0,br:0,ba:0,sway:0,...p};const k=p.sway;
+ return g(x,y,s,r,`
+ <path d="M-205 -60 C-215 -260 215 -260 205 -60 C222 40 ${226+k} 130 ${214+k} 205 Q${150+k} 232 ${108+k} 205 L-${108-k} 205 Q-${150-k} 232 -${214-k} 205 C-${226-k} 130 -222 40 -205 -60Z" fill="${N}" ${S}/>
+ <path d="M-160 -70 C-172 90 -110 208 0 212 C110 208 172 90 160 -70 C120 -150 -120 -150 -160 -70Z" fill="${SK}" ${S}/>
+ <ellipse cx=-104 cy=98 rx=30 ry=17 fill="${R}" opacity=.28 /><ellipse cx=104 cy=98 rx=30 ry=17 fill="${R}" opacity=.28 />
+ ${eye(-76,p.lid,p.lx,p.ly)}${eye(76,p.lid,p.lx,p.ly)}
+ <g fill="#fff" fill-opacity=.16 ${S} stroke-width=8><circle cx=-76 cy=24 r=62 /><circle cx=76 cy=24 r=62 /></g><path d="M-15 16 Q0 6 15 16 M-138 16 L-166 6 M138 16 L166 6" fill="none" ${S} stroke-width=8 />
+ <path d="M-6 74 Q4 84 10 74" fill="none" stroke="${SD}" stroke-width=8 stroke-linecap=round />
+ ${mouth(p.o,p.w)}
+ <path d="M-172 40 C-200 -90 -150 -205 0 -208 C150 -205 200 -90 172 40 C166 -10 156 -40 140 -62 Q92 -46 50 -60 L36 -80 L24 -57 Q-60 -44 -140 -62 C-156 -40 -166 -10 -172 40Z" fill="${N}" ${S}/>
+ <path d="M-112 -140 Q-60 -178 20 -176" fill="none" stroke="${HL}" stroke-width=16 stroke-linecap=round />
+ <g stroke="${p.ba>.5?SK:HL}" stroke-width=11 stroke-linecap=round><path d="M-112 ${-58+p.bl-6*p.ba} L-46 ${-58+p.bl+22*p.ba}"/><path d="M112 ${-58+p.br-6*p.ba} L46 ${-58+p.br+22*p.ba}"/></g>`)}
+function office(t,dx=0){let o=`<rect width=1080 height=1920 fill="${MT}"/><rect y=1250 width=1080 height=670 fill="${MD}"/><rect y=1238 width=1080 height=16 fill="${C}" opacity=.7 />`;
+ o+=g(dx,0,1,0,`<g ${S}><rect x=70 y=430 width=330 height=430 rx=14 fill="#DDF0F0"/></g><g><rect x=110 y=640 width=70 height=214 fill="${MD}"/><rect x=195 y=570 width=90 height=284 fill="#9CC5BC"/><rect x=300 y=680 width=80 height=174 fill="${MD}"/><ellipse cx="${190+((t*9)%60)}" cy=510 rx=52 ry=17 fill="#fff"/></g><path d="M235 430V860M70 640H400" fill=none ${S}/><rect x=50 y=852 width=370 height=24 rx=8 fill="${C}" ${S}/>
+ <g ${S}><circle cx=880 cy=520 r=82 fill="${C}"/><path d="M880 520 L${880+50*Math.sin(t*.1+5)} ${520-50*Math.cos(t*.1+5)}" /><path d="M880 520 L${880+58*Math.sin(Math.floor(t)*.105)} ${520-58*Math.cos(Math.floor(t)*.105)}" stroke="${R}" stroke-width=5 /></g>
+ <rect x=770 y=800 width=290 height=22 rx=6 fill="${C}" ${S}/><g ${S}><rect x=930 y=690 width=36 height=110 fill="${R}"/><rect x=968 y=670 width=40 height=130 fill="${Y}"/><path d="M1010 796 L1042 690" stroke-width=26 /></g>
+ <g ${S}><path d="M850 742 C800 700 800 650 822 640 C850 660 856 700 852 742 C850 690 880 640 902 650 C910 690 880 730 856 744Z" fill="#5E9C7E"/><path d="M812 740H892L880 800H824Z" fill="${C}"/></g>`);return o}
+const torso=`<path d="M465 1010 H615 V1130 H465Z" fill="${SD}" ${S}/>
+ <path d="M190 1600 C190 1300 230 1180 440 1120 Q540 1180 640 1120 C850 1180 890 1300 890 1600Z" fill="${Y}" ${S}/>
+ <path d="M440 1120 L520 1600 H560 L640 1120 Q540 1170 440 1120Z" fill="${C}" ${S}/>
+ <path d="M452 1110 L540 1200 L470 1235 L425 1125Z M628 1110 L540 1200 L610 1235 L655 1125Z" fill="#fff" ${S}/>
+ <path d="M448 1132 L540 1400 L632 1132" fill=none stroke="${R}" stroke-width=13 />
+ <g><rect x=488 y=1392 width=104 height=136 rx=12 fill="#fff" ${S}/><circle cx=540 cy=1436 r=22 fill="${N}"/><rect x=512 y=1472 width=56 height=9 fill="${R}"/><rect x=518 y=1492 width=44 height=8 fill="${MT}"/></g>`;
+const limb=(d,w,f)=>`<path d="${d}" fill=none stroke="${N}" stroke-width="${w+18}" stroke-linecap=round stroke-linejoin=round /><path d="${d}" fill=none stroke="${f}" stroke-width="${w}" stroke-linecap=round stroke-linejoin=round />`;
+function fingers(n){ // hand local, palm at 0,0, up = -y
+ const f=[[-26,-112,-34],[4,-122,4],[32,-110,42]];let o='';
+ for(let i=0;i<3;i++)o+=i<n?limb(`M${f[i][0]*.8} -20 L${f[i][2]} ${f[i][1]}`,26,SK):'';
+ return o+`<rect x=-50 y=-46 width=100 height=96 rx=38 fill="${SK}" ${S}/>`+[0,1,2,3].filter(i=>i>=n).map(i=>`<path d="M${-30+i*21} -40 v30" ${S} stroke-width=6 />`).join('')+limb('M-38 14 L10 6',22,SK)}
+function talker(t,p){const b=Math.sin(t*2.1)*4,a=p.amp;let hy=812+b*1.3-a*9,rot=Math.sin(t*1.25)*2.2+(p.tilt||0);
+ const u=p.up;const hx=790+Math.sin(t*3)*3,hY=1660+(1180-1660)*u;
+ let o=office(t);
+ o+=`<g ${S}><rect x=300 y=1010 width=480 height=560 rx=70 fill="${HL}"/></g>`;
+ o+=g(0,b,1,0,torso);
+ o+=head(540+Math.sin(t*1.25)*6,hy,1.12,rot,p);
+ o+=`<g><rect y=1570 width=1080 height=360 fill="#C98B5B"/><rect y=1570 width=1080 height=34 fill="#DFA673"/><path d="M0 1570H1080M0 1604H1080" ${S}/></g>`;
+ // right arm
+ o+=limb(`M840 1330 Q960 1480 ${900-40*u} ${1610-60*u} L${hx+10*u} ${hY+70}`,104,Y)+`<circle cx=832 cy=1335 r=56 fill="${Y}"/>`+g(hx,hY,1,4*Math.sin(t*2)*u,fingers(u>.35?p.n:0));
+ // laptop + mug
+ o+=`<g ${S}><path d="M610 1800 L650 1660 H1010 L1000 1800Z" fill="#DCE3EA" opacity="${u>.02?1:1}"/><path d="M590 1800H1030V1830H590Z" fill="#B9C4CF"/></g><circle cx=822 cy=1730 r=20 fill="${Y}"/>`;
+ // mic arm
+ const my=1040+b-a*5;
+ o+=limb(`M235 1340 Q90 1500 190 1610 L372 ${my+140}`,104,Y)+`<circle cx=243 cy=1345 r=56 fill="${Y}"/>`;
+ o+=`<g transform="translate(412 ${my+60}) rotate(14)"><rect x=-20 y=-60 width=40 height=130 rx=12 fill="${N}" ${S}/><path d="${fur}" fill="#8A93A6" ${S} stroke-width=7 /><rect x=-52 y=6 width=96 height=88 rx=36 fill="${SK}" ${S}/><path d="M6 24h34M8 46h34M6 68h30" ${S} stroke-width=6 /></g>`;
+ o+=`<g ${S}><path d="M70 1690H200V1800Q200 1830 170 1830H100Q70 1830 70 1800Z" fill="${C}"/><path d="M200 1715Q252 1715 252 1755Q252 1795 200 1795" fill=none /></g><text x=135 y=1778 font-size=34 text-anchor=middle fill="${R}">สู้ๆ</text>`;
+ return o}
+let fur='';for(let i=0;i<28;i++){const q=i/28*6.283,r=i%2?46:36;fur+=(i?'L':'M')+(r*Math.cos(q)).toFixed(1)+' '+(-82+r*1.05*Math.sin(q)).toFixed(1)}fur+='Z';
+function cutPhone(t,k){ // k secs in
+ let o=`<rect width=1080 height=1920 fill="${Y}"/>`;for(let i=0;i<14;i++)o+=`<path d="M540 960 L${540+1900*Math.cos((i*2)/28*6.283+k*.12)} ${960+1900*Math.sin((i*2)/28*6.283+k*.12)} L${540+1900*Math.cos((i*2+1)/28*6.283+k*.12)} ${960+1900*Math.sin((i*2+1)/28*6.283+k*.12)}Z" fill="${YD}" opacity=.35 />`;
+ const sc=k*520;let m='';
+ for(let i=0;i<9;i++){const y=560+i*200-sc*.7;m+=`<g><circle cx=280 cy="${y+36}" r=30 fill="${N}"/><rect x=325 y="${y}" width="${[380,300,420,350][i%4]}" height=160 rx=30 fill="#fff"/>${[0,1,2].map(j=>`<rect x=355 y="${y+34+j*36}" width="${[300,220,330,260][i%4]*(j==2?.5:1)}" height=14 rx=7 fill="#C9CFDA"/>`).join('')}</g>`}
+ const bp=back((k-.55)/.3);
+ let ph=`<rect x=200 y=390 width=680 height=1200 rx=80 fill="${N}"/><clipPath id=pc><rect x=226 y=416 width=628 height=1148 rx=58 /></clipPath><g clip-path="url(#pc)"><rect x=226 y=416 width=628 height=1148 fill="${MT}"/>${m}<rect x=226 y=416 width=628 height=130 fill="${C}"/><text x=540 y=500 font-size=46 text-anchor=middle fill="${N}">หัวหน้า</text><rect x=226 y=1290 width=628 height=280 fill="${MT}"/>${k>.55?g(660,1390,bp,0,`<rect x=-170 y=-60 width=330 height=112 rx=40 fill="${R}"/><text y=14 font-size=52 text-anchor=middle fill="#fff">รับทราบค่ะ</text>`):''}</g>`;
+ o+=g(0,(1-back(k/.3))*900,1,0,`<g>${ph}</g>`+limb('M60 2000 L120 1420',150,Y)+limb('M150 1330 L250 1240',64,SK)+limb('M1040 2000 L960 1500',150,Y)+limb(`M900 1420 L${830} ${1330+(k>.4&&k<.6?20:0)}`,64,SK));
+ o+=k>.25?g(800,400,back((k-.25)/.25),6,`<rect x=-190 y=-62 width=380 height=124 rx=62 fill="${R}" ${S}/><text y=17 font-size=48 text-anchor=middle fill="#fff">ยังไม่อ่าน 247</text>`):'';return o}
+function cutScreen(t,k){ // over blank monitor, she glares above
+ let o=office(t);const z=1+k*.035;
+ let i=g(540,1360,1,0,`<path d="M-350 500 C-350 60 -300 -130 -100 -190 H100 C300 -130 350 60 350 500Z" fill="${Y}" ${S}/>`)+head(540,870+Math.sin(t*2)*4,1.3,0,{o:0,w:.75,lid:.42,ba:1,lx:Math.sin(k*3)*9,ly:12});
+ i+=`<rect y=1660 width=1080 height=300 fill="#C98B5B"/><path d="M0 1660H1080" ${S}/>`;
+ i+=`<g ${S}><path d="M480 1600 H600 L630 1740 H450Z" fill="#B9C4CF"/><rect x=170 y=1130 width=740 height=490 rx=34 fill="${N}"/><rect x=200 y=1160 width=680 height=430 rx=14 fill="#fff"/></g>${(k*2.2%1)<.55?`<rect x=240 y=1200 width=7 height=60 fill="${N}"/>`:''}`;
+ const q=ease(k/.2);i+=`<path d="M716 925 q-6 34 14 50 q24 -18 -14 -50z" transform="translate(0 ${k*22})" fill="#7CC4E8" ${S} stroke-width=6 />`;
+ return o+g(540*(1-z),1300*(1-z),z,0,i)}
+function cutWalk(t,k){ // walk back & forth
+ const seg=1.25,d=Math.floor(k/seg)%2?-1:1,f=(k%seg)/seg,x=d>0?230+620*f:850-620*f,st=k*11,b=-Math.abs(Math.sin(st))*24;
+ let o=office(t);o+=`<ellipse cx="${x}" cy=1592 rx=170 ry=22 fill="${N}" opacity=.2 />`;
+ const leg=p=>{const a=Math.sin(p)*70,l=Math.max(0,Math.cos(p))*46;return limb(`M0 1400 L${a*.5+12} 1550 L${a} ${1690-l}`,46,HL)+`<path d="M${a-26} ${1722-l} q0 -44 34 -44 q56 4 62 44z" fill="${R}" ${S}/>`};
+ let c=leg(st+3.14)+leg(st)+`<path d="M-120 1440 C-130 1200 -110 1130 -50 1110 H50 C110 1130 130 1200 120 1440Z" fill="${Y}" ${S}/>`;
+ c+=head(8,905,.92,Math.sin(st)*3,{o:0,w:.8,lid:.36,lx:10});
+ c+=g(70,1270,1,Math.sin(st)*4,`<g ${S}><rect x=-60 y=-110 width=170 height=220 rx=8 fill="#fff" transform="rotate(9)"/><rect x=-70 y=-110 width=170 height=220 rx=8 fill="${C}"/></g><path d="M-40 -60h110M-40 -25h110M-40 10h70" stroke="${MD}" stroke-width=12 />`)+limb('M-70 1190 Q-90 1330 10 1330',56,Y)+`<circle cx=30 cy=1326 r=32 fill="${SK}" ${S}/>`;
+ return o+`<g transform="translate(${x} ${b-130}) scale(${d} 1)">${c}</g>`+[0,1,2].map(i=>`<path d="M${x-d*(190+i*18)} ${1110+i*90} h${-d*(60+20*i)}" stroke="${C}" stroke-width=10 stroke-linecap=round opacity=.8 />`).join('')}
+// D injected: {t:{}, env:[], shape:[], end}
+function render(t){const q=D.t,i=Math.min(D.env.length-1,Math.floor(t*30)),amp=D.env[i],w=D.wid[i];
+ let bl=0;for(const b of [1.6,3.75,5,8.4,12.6,14,17.0])if(t>b&&t<b+.16)bl=1;
+ const n=t<q.n2-.3?1:t<q.n3-.3?2:3;
+ const win=(a,b)=>ease((t-a)/.22)*(1-ease((t-b)/.25));
+ const hook=win(.05,q.k);
+ const p={o:amp,w,amp,lid:bl?1:.36,n:t<q.n1-.3?3:n,up:Math.max(hook,win(q.n1-.1,q.c1-.1),win(q.n2-.1,q.f2),win(q.n3-.1,q.c3)),sway:Math.sin(t*2.5)*5,lx:0};
+ if(t>q.f2-.05&&t<q.c2){p.ba=1;p.lid=bl?1:.42}
+ if(t>q.pro-.1&&t<q.pro+.5)p.bl=p.br=-14*win(q.pro-.1,q.pro+.45);
+ let o,cut=0;
+ if(t>=q.c1&&t<q.e1){o=cutPhone(t,t-q.c1);cut=1}else if(t>=q.c2&&t<q.e2){o=cutScreen(t,t-q.c2);cut=1}else if(t>=q.c3&&t<q.e3){o=cutWalk(t,t-q.c3);cut=1}
+ else{o=talker(t,p);const z=t<q.n1?1+t*.012:t>q.out?1.1+Math.min(.16,(t-q.out)*.06):t>q.n3-.3?1.06:t>q.n2-.3?1.03:1;o=g(540*(1-z),900*(1-z),z,0,o)}
+ // title
+ const s=.82+.18*back(t/.35);
+ if(!cut)o+=g(540,265,s,0,T(0,-30,72,'3 อย่างที่บอกว่า')+T(0,72,74,'“คุณทำงานเก่งขึ้นโดยไม่รู้ตัว”',Y,N,20,'textLength="960" lengthAdjust="spacingAndGlyphs"'));
+ for(const c of D.cap)if(t>=c.a&&t<c.b){const y=cut?1770:1500,k=.9+.1*back((t-c.a)/.18);o+=g(540,y,k,0,T(0,0,c.z||76,c.x,c.h?R:C,c.h?C:N,26))}
+ document.getElementById('s').innerHTML=o}
+</script>

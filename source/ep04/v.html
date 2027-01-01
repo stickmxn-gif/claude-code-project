@@ -1,0 +1,15 @@
+<!DOCTYPE html><meta charset=utf-8><style>@font-face{font-family:Mitr;font-weight:600;src:url(/nm/three/mitr-thai-600-normal.woff2);unicode-range:U+0E00-0E7F}@font-face{font-family:Mitr;font-weight:600;src:url(/nm/three/mitr-latin-600-normal.woff2)}
+body{margin:0;overflow:hidden;background:#000}#w{position:relative;width:540px;height:960px;overflow:hidden}canvas{position:absolute;width:540px;height:960px}div.a{position:absolute;inset:0}svg{position:absolute;inset:0;width:540px;height:960px;font-family:Mitr;font-weight:600}</style><div id=w><canvas id=c></canvas><svg id=o viewBox="0 0 1080 1920"></svg></div>
+<script type=importmap>{"imports":{"three":"/nm/three/build/three.module.js","three/addons/":"/nm/three/examples/jsm/"}}</script>
+<script type=module>import{stage}from'/stage.js';import{live,loadFaces}from'/kit.js';import{SHOTS}from'/shots.js';import TALK from'/x/talk.js';
+await Promise.all([document.fonts.load('600 40px Mitr','กขA'),document.fonts.load('600 40px Mitr','A')]);
+const D=await(await fetch('/x/d4.json')).json(),S=await stage(document.getElementById('c'),PXS()),q=new URLSearchParams(location.search);function PXS(){return 4}
+S.size(540,960,+(q.get('d')||2));const C=(i,j)=>D.cap.find(c=>c.i==i&&c.j==j).a-D.cut[i],cl=x=>Math.min(1,Math.max(0,x)),back=x=>{x=cl(x)-1;return 1+2.7*x*x*x+1.7*x*x};
+const A=[C(0,1)-.1,C(1,1)-.35,C(2,1),C(3,1)-.1,0,C(5,1)-.05,.3,C(7,1),C(8,1)-.4,C(9,0)+.5],AD=[.5,1.1,.45,.5,.1,.5,1.5,.5,1.0,.9],TK=[1,1,1,1,1,0,1,1,1,0],CY=[1660,1650,1640,300,330,330,1690,1690,1700,330];
+const T=(x,y,z,t,f,w=28)=>`<text x="${x}" y="${y}" font-size="${z}" text-anchor="middle" fill="${f}" stroke="#25304A" stroke-width="${w}" stroke-linejoin="round" paint-order="stroke">${t}</text>`,pop=(x,y,k,s)=>`<g transform="translate(${x} ${y}) scale(${(.86+.14*back(k)).toFixed(3)})">${s}</g>`,fl=o=>`<rect width="1080" height="1920" fill="#fff" opacity="${o}"/>`;
+const had={};let shown=-1;window.frame=async n=>{const t=n/30;let o='';if(t>=D.hit){const h=t-D.hit;o=`<rect width="1080" height="1920" fill="#0d0b16"/>`+(h<.1?fl(.85):'')+(h>.3?pop(540,900,(h-.3)/.25,T(0,0,150,'ป้าก็เลย...?','#FFF6E3',0)):'')+(h>.85?pop(540,1040,(h-.85)/.25,T(0,0,72,'ต่อให้จบในคอมเมนต์','#F2B632',0)):'')}
+ else{let i=9;while(t<D.cut[i])i--;const K=t-D.cut[i],d=(D.cut[i+1]??D.hit)-D.cut[i];if(!had[i]){had[i]=1;const ex=[...new Set([...SHOTS[i].make.toString().matchAll(/e:'(\w+)'/g)].map(m=>m[1]))];await loadFaces(Object.keys(TALK).filter(k=>ex.some(e=>k.startsWith('ning_'+e+'@')||k=='nong_'+e+'@blink')),TALK)}
+ if(shown!=i){S.show(i);shown=i}live.mo=D.env[n]||0;live.mw=D.wid[n]||1;live.talk=!!TK[i];live.blink=((t+.9)%2.6)<.12;S.draw(K/d,t,false,(K-A[i])/AD[i]);
+ const c=D.cap.find(c=>c.i==i&&t>=c.a&&t<c.b+(i==9?1:0));if(c)o+=pop(540,CY[i],(t-c.a)/.16,T(0,0,c.x.length>14?86:104,c.x,c.h?'#F2B632':'#FFF6E3'));
+ if(i==2){const x=K-A[2]-.15;if(x>0&&x<.3)o+=fl((1-x/.3)*.9)}if(i==9){if(K<.12)o+=`<rect width="1080" height="1920" fill="#000"/>`;const x=d-K;if(x<.42&&x>.34||x<.22&&x>.1)o+=fl(.75)}}
+ document.getElementById('o').innerHTML=o};window.D=D;window.ready=1</script>

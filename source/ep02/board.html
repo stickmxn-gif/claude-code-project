@@ -1,0 +1,216 @@
+<!DOCTYPE html><meta charset=utf-8><style>
+@font-face{font-family:M;font-weight:600;src:url(fnt/package/files/mitr-thai-600-normal.woff2);unicode-range:U+0E00-0E7F}
+@font-face{font-family:M;font-weight:600;src:url(fnt/package/files/mitr-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+body{margin:0;background:#A9CDBF}svg{display:block}text{font-family:M;font-weight:600}</style>
+<svg id=s width=1080 height=1920 viewBox="0 0 1080 1920"></svg>
+<script>
+const N='#25304A',Y='#F2B632',YD='#D9971F',MT='#A9CDBF',MD='#8DB8A8',R='#EF5B3F',C='#FFF6E3',SK='#F8CFA8',SD='#EBB088',HL='#3A4869';
+const S=`stroke="${N}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"`;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)},back=x=>{x=cl(x)-1;return 1+2.7*x*x*x+1.7*x*x};
+const g=(x,y,s,r,c)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${c}</g>`;
+const T=(x,y,z,t,f=C,o=N,w=18,e='')=>`<text x="${x}" y="${y}" font-size="${z}" text-anchor="middle" fill="${f}" stroke="${o}" stroke-width="${w}" stroke-linejoin="round" paint-order="stroke" ${e}>${t}</text>`;
+function mouth(o,w,x=0,y=128){ // o open 0..1, w width factor
+  if(o<.1)return `<path d="M${x-26*w} ${y} Q${x} ${y+3} ${x+26*w} ${y}" fill="none" ${S} stroke-width="8"/>`;
+  const W=30*w,H=8+34*o;
+  return `<clipPath id=mc><path d="M${x-W} ${y-6} Q${x} ${y-14} ${x+W} ${y-6} Q${x+W*.95} ${y+H} ${x} ${y+H} Q${x-W*.95} ${y+H} ${x-W} ${y-6}Z"/></clipPath><g clip-path="url(#mc)"><rect x="${x-60}" y="${y-30}" width=120 height=100 fill="#7A2430"/><ellipse cx="${x}" cy="${y+H+4}" rx="${W*.75}" ry="${H*.45}" fill="${R}"/><rect x="${x-60}" y="${y-30}" width=120 height="${26+4*o}" fill="#fff"/></g><path d="M${x-W} ${y-6} Q${x} ${y-14} ${x+W} ${y-6} Q${x+W*.95} ${y+H} ${x} ${y+H} Q${x-W*.95} ${y+H} ${x-W} ${y-6}Z" fill="none" ${S} stroke-width="7"/>`}
+function eye(x,lid,lx,ly){const y=22;
+  return `<clipPath id="e${x}"><rect x="${x-50}" y="${y-44+88*lid}" width=100 height="${Math.max(0,90-88*lid)}"/></clipPath>
+  <g clip-path="url(#e${x})"><ellipse cx="${x}" cy="${y}" rx=38 ry=42 fill="#fff"/><circle cx="${x+lx}" cy="${y+4+ly}" r=22 fill="${N}"/><circle cx="${x+lx+8}" cy="${y-2+ly}" r=7 fill="#fff"/></g>
+  <path d="M${x-40} ${y-44+88*lid+(lid>.9?-6:4)} Q${x} ${y-44+88*lid-(lid>.9?-10:4)} ${x+40} ${y-44+88*lid+(lid>.9?-6:4)}" fill="none" ${S} stroke-width=10 />`}
+function head(x,y,s,r,p={}){p={o:0,w:1,lid:.36,lx:0,ly:0,bl:0,br:0,ba:0,sway:0,...p};const k=p.sway;
+ return g(x,y,s,r,`
+ <path d="M-205 -60 C-215 -260 215 -260 205 -60 C222 40 ${226+k} 130 ${214+k} 205 Q${150+k} 232 ${108+k} 205 L-${108-k} 205 Q-${150-k} 232 -${214-k} 205 C-${226-k} 130 -222 40 -205 -60Z" fill="${N}" ${S}/>
+ <path d="M-160 -70 C-172 90 -110 208 0 212 C110 208 172 90 160 -70 C120 -150 -120 -150 -160 -70Z" fill="${SK}" ${S}/>
+ <ellipse cx=-104 cy=98 rx=30 ry=17 fill="${R}" opacity=.28 /><ellipse cx=104 cy=98 rx=30 ry=17 fill="${R}" opacity=.28 />
+ <path d="M-158 -70 L-156 10 Q-120 -34 -50 -30 L36 -46 Q110 -30 156 10 L158 -70Z" fill="${SD}" opacity=.55 /><path d="M150 -10 C160 90 104 190 10 208 C70 170 120 90 118 0Z" fill="${SD}" opacity=.4 />
+ ${eye(-76,p.lid,p.lx,p.ly)}${eye(76,p.lid,p.lx,p.ly)}
+ <g fill="#fff" fill-opacity=.16 ${S} stroke-width=8><circle cx=-76 cy=24 r=62 /><circle cx=76 cy=24 r=62 /></g><path d="M-15 16 Q0 6 15 16 M-138 16 L-166 6 M138 16 L166 6" fill="none" ${S} stroke-width=8 />
+ <path d="M-6 74 Q4 84 10 74" fill="none" stroke="${SD}" stroke-width=8 stroke-linecap=round />
+ ${mouth(p.o,p.w)}
+ <path d="M-172 40 C-200 -90 -150 -205 0 -208 C150 -205 200 -90 172 40 C166 -10 156 -40 140 -62 Q92 -46 50 -60 L36 -80 L24 -57 Q-60 -44 -140 -62 C-156 -40 -166 -10 -172 40Z" fill="${N}" ${S}/>
+ <path d="M-112 -140 Q-60 -178 20 -176" fill="none" stroke="${HL}" stroke-width=16 stroke-linecap=round />
+ <path d="M-60 -196 Q-78 -130 -70 -66 M60 -196 Q92 -130 92 -62 M-140 -120 Q-168 -60 -172 10 M140 -120 Q168 -60 172 10 M-196 60 Q-204 130 -192 196 M196 60 Q204 130 192 196" fill=none stroke="${HL}" stroke-width=6 stroke-linecap=round opacity=.8 /><g stroke="${p.ba>.5?SK:HL}" stroke-width=11 stroke-linecap=round><path d="M-112 ${-58+p.bl-6*p.ba} L-46 ${-58+p.bl+22*p.ba}"/><path d="M112 ${-58+p.br-6*p.ba} L46 ${-58+p.br+22*p.ba}"/></g>`)}
+function office(t,dx=0){let o=`<rect width=1080 height=1920 fill="${MT}"/><rect y=1250 width=1080 height=670 fill="${MD}"/><rect y=1238 width=1080 height=16 fill="${C}" opacity=.7 />`;
+ o+=g(dx,0,1,0,`<g ${S}><rect x=70 y=430 width=330 height=430 rx=14 fill="#DDF0F0"/></g><g><rect x=110 y=640 width=70 height=214 fill="${MD}"/><rect x=195 y=570 width=90 height=284 fill="#9CC5BC"/><rect x=300 y=680 width=80 height=174 fill="${MD}"/><ellipse cx="${190+((t*9)%60)}" cy=510 rx=52 ry=17 fill="#fff"/></g><path d="M235 430V860M70 640H400" fill=none ${S}/><rect x=50 y=852 width=370 height=24 rx=8 fill="${C}" ${S}/>
+ <g ${S}><circle cx=880 cy=520 r=82 fill="${C}"/><path d="M880 520 L${880+50*Math.sin(t*.1+5)} ${520-50*Math.cos(t*.1+5)}" /><path d="M880 520 L${880+58*Math.sin(Math.floor(t)*.105)} ${520-58*Math.cos(Math.floor(t)*.105)}" stroke="${R}" stroke-width=5 /></g>
+ <rect x=770 y=800 width=290 height=22 rx=6 fill="${C}" ${S}/><g ${S}><rect x=930 y=690 width=36 height=110 fill="${R}"/><rect x=968 y=670 width=40 height=130 fill="${Y}"/><path d="M1010 796 L1042 690" stroke-width=26 /></g>
+ <g ${S}><path d="M850 742 C800 700 800 650 822 640 C850 660 856 700 852 742 C850 690 880 640 902 650 C910 690 880 730 856 744Z" fill="#5E9C7E"/><path d="M812 740H892L880 800H824Z" fill="${C}"/></g>`);return o}
+const torso=`<path d="M465 1010 H615 V1130 H465Z" fill="${SD}" ${S}/>
+ <path d="M190 1600 C190 1300 230 1180 440 1120 Q540 1180 640 1120 C850 1180 890 1300 890 1600Z" fill="${Y}" ${S}/>
+ <path d="M440 1120 L520 1600 H560 L640 1120 Q540 1170 440 1120Z" fill="${C}" ${S}/>
+ <path d="M452 1110 L540 1200 L470 1235 L425 1125Z M628 1110 L540 1200 L610 1235 L655 1125Z" fill="#fff" ${S}/>
+ <path d="M448 1132 L540 1400 L632 1132" fill=none stroke="${R}" stroke-width=13 />
+ <g><rect x=488 y=1392 width=104 height=136 rx=12 fill="#fff" ${S}/><circle cx=540 cy=1436 r=22 fill="${N}"/><rect x=512 y=1472 width=56 height=9 fill="${R}"/><rect x=518 y=1492 width=44 height=8 fill="${MT}"/></g>`;
+const limb=(d,w,f)=>`<path d="${d}" fill=none stroke="${N}" stroke-width="${w+18}" stroke-linecap=round stroke-linejoin=round /><path d="${d}" fill=none stroke="${f}" stroke-width="${w}" stroke-linecap=round stroke-linejoin=round />`;
+function fingers(n){ // hand local, palm at 0,0, up = -y
+ const f=[[-26,-112,-34],[4,-122,4],[32,-110,42]];let o='';
+ for(let i=0;i<3;i++)o+=i<n?limb(`M${f[i][0]*.8} -20 L${f[i][2]} ${f[i][1]}`,26,SK):'';
+ return o+`<rect x=-50 y=-46 width=100 height=96 rx=38 fill="${SK}" ${S}/>`+[0,1,2,3].filter(i=>i>=n).map(i=>`<path d="M${-30+i*21} -40 v30" ${S} stroke-width=6 />`).join('')+limb('M-38 14 L10 6',22,SK)}
+function talker(t,p){const b=Math.sin(t*2.1)*4,a=p.amp;let hy=812+b*1.3-a*9,rot=Math.sin(t*1.25)*2.2+(p.tilt||0);
+ const u=p.up;const hx=790+Math.sin(t*3)*3,hY=1660+(1180-1660)*u;
+ let o=office(t);
+ o+=`<g ${S}><rect x=300 y=1010 width=480 height=560 rx=70 fill="${HL}"/></g>`;
+ o+=g(0,b,1,0,torso);
+ o+=head(540+Math.sin(t*1.25)*6,hy,1.12,rot,p);
+ o+=`<g><rect y=1570 width=1080 height=360 fill="#C98B5B"/><rect y=1570 width=1080 height=34 fill="#DFA673"/><path d="M0 1570H1080M0 1604H1080" ${S}/></g>`;
+ // right arm
+ o+=limb(`M840 1330 Q960 1480 ${900-40*u} ${1610-60*u} L${hx+10*u} ${hY+70}`,104,Y)+`<circle cx=832 cy=1335 r=56 fill="${Y}"/>`+g(hx,hY,1,4*Math.sin(t*2)*u,fingers(u>.35?p.n:0));
+ // laptop + mug
+ o+=`<g ${S}><path d="M610 1800 L650 1660 H1010 L1000 1800Z" fill="#DCE3EA" opacity="${u>.02?1:1}"/><path d="M590 1800H1030V1830H590Z" fill="#B9C4CF"/></g><circle cx=822 cy=1730 r=20 fill="${Y}"/>`;
+ // mic arm
+ const my=1040+b-a*5;
+ o+=limb(`M235 1340 Q90 1500 190 1610 L372 ${my+140}`,104,Y)+`<circle cx=243 cy=1345 r=56 fill="${Y}"/>`;
+ o+=`<g transform="translate(412 ${my+60}) rotate(14)"><rect x=-20 y=-60 width=40 height=130 rx=12 fill="${N}" ${S}/><path d="${fur}" fill="#8A93A6" ${S} stroke-width=7 /><rect x=-52 y=6 width=96 height=88 rx=36 fill="${SK}" ${S}/><path d="M6 24h34M8 46h34M6 68h30" ${S} stroke-width=6 /></g>`;
+ o+=`<g ${S}><path d="M70 1690H200V1800Q200 1830 170 1830H100Q70 1830 70 1800Z" fill="${C}"/><path d="M200 1715Q252 1715 252 1755Q252 1795 200 1795" fill=none /></g><text x=135 y=1778 font-size=34 text-anchor=middle fill="${R}">สู้ๆ</text>`;
+ return o}
+let fur='';for(let i=0;i<28;i++){const q=i/28*6.283,r=i%2?46:36;fur+=(i?'L':'M')+(r*Math.cos(q)).toFixed(1)+' '+(-82+r*1.05*Math.sin(q)).toFixed(1)}fur+='Z';
+function cutPhone(t,k){ // k secs in
+ let o=`<rect width=1080 height=1920 fill="${Y}"/>`;for(let i=0;i<14;i++)o+=`<path d="M540 960 L${540+1900*Math.cos((i*2)/28*6.283+k*.12)} ${960+1900*Math.sin((i*2)/28*6.283+k*.12)} L${540+1900*Math.cos((i*2+1)/28*6.283+k*.12)} ${960+1900*Math.sin((i*2+1)/28*6.283+k*.12)}Z" fill="${YD}" opacity=.35 />`;
+ const sc=k*520;let m='';
+ for(let i=0;i<9;i++){const y=560+i*200-sc*.7;m+=`<g><circle cx=280 cy="${y+36}" r=30 fill="${N}"/><rect x=325 y="${y}" width="${[380,300,420,350][i%4]}" height=160 rx=30 fill="#fff"/>${[0,1,2].map(j=>`<rect x=355 y="${y+34+j*36}" width="${[300,220,330,260][i%4]*(j==2?.5:1)}" height=14 rx=7 fill="#C9CFDA"/>`).join('')}</g>`}
+ const bp=back((k-.55)/.3);
+ let ph=`<rect x=200 y=390 width=680 height=1200 rx=80 fill="${N}"/><clipPath id=pc><rect x=226 y=416 width=628 height=1148 rx=58 /></clipPath><g clip-path="url(#pc)"><rect x=226 y=416 width=628 height=1148 fill="${MT}"/>${m}<rect x=226 y=416 width=628 height=130 fill="${C}"/><text x=540 y=500 font-size=46 text-anchor=middle fill="${N}">หัวหน้า</text><rect x=226 y=1290 width=628 height=280 fill="${MT}"/>${k>.55?g(660,1390,bp,0,`<rect x=-170 y=-60 width=330 height=112 rx=40 fill="${R}"/><text y=14 font-size=52 text-anchor=middle fill="#fff">รับทราบค่ะ</text>`):''}</g>`;
+ o+=g(0,(1-back(k/.3))*900,1,0,`<g>${ph}</g>`+limb('M60 2000 L120 1420',150,Y)+limb('M150 1330 L250 1240',64,SK)+limb('M1040 2000 L960 1500',150,Y)+limb(`M900 1420 L${830} ${1330+(k>.4&&k<.6?20:0)}`,64,SK));
+ o+=k>.25?g(800,400,back((k-.25)/.25),6,`<rect x=-190 y=-62 width=380 height=124 rx=62 fill="${R}" ${S}/><text y=17 font-size=48 text-anchor=middle fill="#fff">ยังไม่อ่าน 247</text>`):'';return o}
+function cutScreen(t,k){ // over blank monitor, she glares above
+ let o=office(t);const z=1+k*.035;
+ let i=g(540,1360,1,0,`<path d="M-350 500 C-350 60 -300 -130 -100 -190 H100 C300 -130 350 60 350 500Z" fill="${Y}" ${S}/>`)+head(540,870+Math.sin(t*2)*4,1.3,0,{o:0,w:.75,lid:.42,ba:1,lx:Math.sin(k*3)*9,ly:12});
+ i+=`<rect y=1660 width=1080 height=300 fill="#C98B5B"/><path d="M0 1660H1080" ${S}/>`;
+ i+=`<g ${S}><path d="M480 1600 H600 L630 1740 H450Z" fill="#B9C4CF"/><rect x=170 y=1130 width=740 height=490 rx=34 fill="${N}"/><rect x=200 y=1160 width=680 height=430 rx=14 fill="#fff"/></g>${(k*2.2%1)<.55?`<rect x=240 y=1200 width=7 height=60 fill="${N}"/>`:''}`;
+ const q=ease(k/.2);i+=`<path d="M716 925 q-6 34 14 50 q24 -18 -14 -50z" transform="translate(0 ${k*22})" fill="#7CC4E8" ${S} stroke-width=6 />`;
+ return o+g(540*(1-z),1300*(1-z),z,0,i)}
+function cutWalk(t,k){ // walk back & forth
+ const seg=1.25,d=Math.floor(k/seg)%2?-1:1,f=(k%seg)/seg,x=d>0?230+620*f:850-620*f,st=k*11,b=-Math.abs(Math.sin(st))*24;
+ let o=office(t);o+=`<ellipse cx="${x}" cy=1592 rx=170 ry=22 fill="${N}" opacity=.2 />`;
+ const leg=p=>{const a=Math.sin(p)*70,l=Math.max(0,Math.cos(p))*46;return limb(`M0 1400 L${a*.5+12} 1550 L${a} ${1690-l}`,46,HL)+`<path d="M${a-26} ${1722-l} q0 -44 34 -44 q56 4 62 44z" fill="${R}" ${S}/>`};
+ let c=leg(st+3.14)+leg(st)+`<path d="M-120 1440 C-130 1200 -110 1130 -50 1110 H50 C110 1130 130 1200 120 1440Z" fill="${Y}" ${S}/>`;
+ c+=head(8,905,.92,Math.sin(st)*3,{o:0,w:.8,lid:.36,lx:10});
+ c+=g(70,1270,1,Math.sin(st)*4,`<g ${S}><rect x=-60 y=-110 width=170 height=220 rx=8 fill="#fff" transform="rotate(9)"/><rect x=-70 y=-110 width=170 height=220 rx=8 fill="${C}"/></g><path d="M-40 -60h110M-40 -25h110M-40 10h70" stroke="${MD}" stroke-width=12 />`)+limb('M-70 1190 Q-90 1330 10 1330',56,Y)+`<circle cx=30 cy=1326 r=32 fill="${SK}" ${S}/>`;
+ return o+`<g transform="translate(${x} ${b-130}) scale(${d} 1)">${c}</g>`+[0,1,2].map(i=>`<path d="M${x-d*(190+i*18)} ${1110+i*90} h${-d*(60+20*i)}" stroke="${C}" stroke-width=10 stroke-linecap=round opacity=.8 />`).join('')}
+// D injected: {t:{}, env:[], shape:[], end}
+function render(t){const q=D.t,i=Math.min(D.env.length-1,Math.floor(t*30)),amp=D.env[i],w=D.wid[i];
+ let bl=0;for(const b of [1.6,3.75,5,8.4,12.6,14,17.0])if(t>b&&t<b+.16)bl=1;
+ const n=t<q.n2-.3?1:t<q.n3-.3?2:3;
+ const win=(a,b)=>ease((t-a)/.22)*(1-ease((t-b)/.25));
+ const hook=win(.05,q.k);
+ const p={o:amp,w,amp,lid:bl?1:.36,n:t<q.n1-.3?3:n,up:Math.max(hook,win(q.n1-.1,q.c1-.1),win(q.n2-.1,q.f2),win(q.n3-.1,q.c3)),sway:Math.sin(t*2.5)*5,lx:0};
+ if(t>q.f2-.05&&t<q.c2){p.ba=1;p.lid=bl?1:.42}
+ if(t>q.pro-.1&&t<q.pro+.5)p.bl=p.br=-14*win(q.pro-.1,q.pro+.45);
+ let o,cut=0;
+ if(t>=q.c1&&t<q.e1){o=cutPhone(t,t-q.c1);cut=1}else if(t>=q.c2&&t<q.e2){o=cutScreen(t,t-q.c2);cut=1}else if(t>=q.c3&&t<q.e3){o=cutWalk(t,t-q.c3);cut=1}
+ else{o=talker(t,p);const z=t<q.n1?1+t*.012:t>q.out?1.1+Math.min(.16,(t-q.out)*.06):t>q.n3-.3?1.06:t>q.n2-.3?1.03:1;o=g(540*(1-z),900*(1-z),z,0,o)}
+ // title
+ const s=.82+.18*back(t/.35);
+ if(!cut)o+=g(540,265,s,0,T(0,-30,72,'3 อย่างที่บอกว่า')+T(0,72,74,'“คุณทำงานเก่งขึ้นโดยไม่รู้ตัว”',Y,N,20,'textLength="960" lengthAdjust="spacingAndGlyphs"'));
+ for(const c of D.cap)if(t>=c.a&&t<c.b){const y=cut?1770:1500,k=.9+.1*back((t-c.a)/.18);o+=g(540,y,k,0,T(0,0,c.z||76,c.x,c.h?R:C,c.h?C:N,26))}
+ document.getElementById('s').innerHTML=o}
+const DEF=`<defs>${[4,9,18,34].map((b,i)=>`<filter id=b${i+1} x=-30% y=-30% width=160% height=160%><feGaussianBlur stdDeviation=${b} /></filter>`).join('')}
+<radialGradient id=vg cy=.45 r=.8><stop offset=.55 stop-color="#101a30" stop-opacity=0 /><stop offset=1 stop-color="#101a30" stop-opacity=.55 /></radialGradient>
+<linearGradient id=wall x2=1 y2=1><stop stop-color="#C6E0D4"/><stop offset=1 stop-color="#7FB0A0"/></linearGradient>
+<linearGradient id=beam x2=.7 y2=1><stop stop-color="#FFF3C4" stop-opacity=.75 /><stop offset=1 stop-color="#FFF3C4" stop-opacity=0 /></linearGradient>
+<linearGradient id=wood x2=0 y2=1><stop stop-color="#DFA673"/><stop offset=1 stop-color="#9A5F38"/></linearGradient>
+<radialGradient id=glow><stop stop-color="#fff" stop-opacity=.95 /><stop offset=1 stop-color="#fff" stop-opacity=0 /></radialGradient>
+<radialGradient id=gg><stop stop-color="#8CFFC0" stop-opacity=.8 /><stop offset=1 stop-color="#8CFFC0" stop-opacity=0 /></radialGradient>
+<radialGradient id=fire><stop stop-color="#FFD25A" stop-opacity=.9 /><stop offset=1 stop-color="#EF5B3F" stop-opacity=0 /></radialGradient>
+<linearGradient id=night x2=0 y2=1><stop stop-color="#1B2547"/><stop offset=1 stop-color="#33406E"/></linearGradient></defs>`;
+const B=(n,c,e='')=>`<g filter="url(#b${n})" ${e}>${c}</g>`,R2=(x,y,w,h,f,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${e} />`;
+const VG=`<rect width=1080 height=1920 fill="url(#vg)"/>`;
+const rnd=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})();
+const plant=(x,y,s)=>g(x,y,s,0,`<g ${S}>${[-60,-35,-10,15,40,62].map((a,i)=>`<path transform="rotate(${a})" d="M0 0 C-34 -60 -30 -150 0 -${190+i%2*40} C30 -150 34 -60 0 0Z" fill="${i%2?'#5E9C7E':'#4A8468'}"/>`).join('')}<path d="M-60 -6H60L44 110H-44Z" fill="${C}"/></g>`);
+const envl=(x,y,s,r,t='ใบลาออก')=>g(x,y,s,r,`<rect x=-150 y=-95 width=300 height=190 rx=10 fill="#fff" ${S}/><path d="M-150 -90 L0 20 L150 -90" fill="#F1EBDD" ${S}/><text y=72 font-size=46 text-anchor=middle fill="${R}">${t}</text>`);
+const mug=(x,y,s,t='สู้ๆ')=>g(x,y,s,0,`<g ${S}><path d="M65 -40Q120 -40 120 0Q120 42 65 42" fill=none /><path d="M-65 -70H65V50Q65 78 38 78H-38Q-65 78 -65 50Z" fill="${C}"/></g><path d="M-52 -60 V48 Q-50 66 -34 66" stroke="#fff" stroke-width=10 fill=none /><text y=22 font-size=36 text-anchor=middle fill="${R}">${t}</text>`);
+// deep office
+function deep(){let o=R2(0,0,1080,1920,'url(#wall)');
+ o+=`<path d="M0 0H1080L800 330H280Z" fill="#E6F0E6"/>`+[0,1,2].map(i=>`<path d="M${430-i*36} ${290-i*105} H${650+i*36} L${664+i*42} ${250-i*110} H${416-i*42}Z" fill="#fff"/>`).join('');
+ o+=`<path d="M0 0L280 330V1130L0 1500Z" fill="#9CC9BA"/>`+[0,1].map(i=>`<path d="M${30+i*130} ${330+i*70} L${135+i*110} ${385+i*62} V${890-i*20} L${30+i*130} ${930-i*40}Z" fill="#F4FBEF" stroke="${N}" stroke-width=7 /><path d="M${50+i*130} ${650} l70 -30 v240 l-70 20z" fill="#8FBFC2"/>`).join('');
+ o+=R2(280,330,520,800,'#B4D8CA')+`<path d="M800 330L1080 0V1500L800 1130Z" fill="#7CAE9E"/><path d="M280 1130H800L1080 1500V1920H0V1500Z" fill="#6D9A8E"/>`;
+ o+=R2(330,480,190,190,C,`stroke="${N}" stroke-width=6`)+[0,1,2,3,4,5].map(i=>R2(350+i%3*52,505+Math.floor(i/3)*70,40,48,[Y,R,MT][i%3])).join('')+R2(600,560,150,570,'#5B7F86',`stroke="${N}" stroke-width=6`)+R2(618,590,114,200,'#D8EEF0');
+ // far coworkers
+ for(const [x,c,h] of [[380,'#6E86B8','#5A3B2E'],[530,'#C97B63','#25304A']])o+=`<path d="M${x-55} 1060 q0 -90 55 -90 q55 0 55 90z" fill="${c}" stroke="${N}" stroke-width=6 /><circle cx=${x} cy=925 r=42 fill="${SK}" stroke="${N}" stroke-width=6 /><path d="M${x-44} 925 q0 -52 44 -52 q44 0 44 52 q-44 -26 -88 0z" fill="${h}"/>`+R2(x-60,1000,120,80,'#DCE3EA',`stroke="${N}" stroke-width=6`);
+ o+=R2(290,1060,320,30,'#C98B5B',`stroke="${N}" stroke-width=6`);
+ o+=[[860,470,90],[960,420,90]].map(([x,y])=>`<path d="M${x} ${y} l80 -50 v26 l-80 46z" fill="${C}"/>`).join('')+plant(905,1210,1.1);
+ return o}
+const beam=`<path d="M0 260 L170 330 L820 1920 H0Z" fill="url(#beam)" opacity=.6 />`;
+const dust=n=>[...Array(n)].map(()=>`<circle cx="${rnd()*1080}" cy="${rnd()*1500}" r="${3+rnd()*6}" fill="#fff" opacity="${.2+rnd()*.5}"/>`).join('');
+const bokeh=(n,cs)=>[...Array(n)].map((_,i)=>`<circle cx="${rnd()*1080}" cy="${rnd()*1300}" r="${30+rnd()*70}" fill="${cs[i%cs.length]}" opacity="${.18+rnd()*.3}"/>`).join('');
+const shade=`<path d="M640 1120 C850 1180 890 1300 890 1600 H740 C760 1400 740 1240 640 1120Z" fill="${YD}" opacity=.75 /><path d="M300 1330 q20 120 -10 260 M770 1360 q-16 110 0 230" stroke="${YD}" stroke-width=9 fill=none stroke-linecap=round /><path d="M465 1010H615V1050Q540 1090 465 1040Z" fill="#C98B6A" opacity=.6 />`;
+const bust=(p={},hx=540,hy=812,r=0)=>`<g>${torso}${shade}</g>`+head(hx,hy,1.12,r,p);
+const chair=`<rect x=290 y=960 width=500 height=640 rx=80 fill="${HL}" ${S}/><path d="M330 1010 q-6 200 0 400" stroke="#5C6D93" stroke-width=12 fill=none />`;
+const desk=y=>R2(0,y,1080,1920-y,'url(#wood)')+`<path d="M0 ${y}H1080M0 ${y+36}H1080" ${S}/><path d="M60 ${y+90}q300 -20 600 6 M300 ${y+160}q300 24 700 0" stroke="#8A5230" stroke-width=6 fill=none opacity=.5 />`;
+const hand=(x,y,s,r)=>g(x,y,s,r,`${[-36,-12,12,36].map(a=>limb(`M${a} -20 L${a*1.15} -78`,22,SK)).join('')}<rect x=-54 y=-44 width=108 height=100 rx=38 fill="${SK}" ${S}/>`);
+const bossHead=(x,y,s,mad=0,r=0)=>g(x,y,s,r,`<path d="M-170 -30 C-180 -230 180 -230 170 -30 C185 120 120 220 0 224 C-120 220 -185 120 -170 -30Z" fill="#EDB98C" ${S}/><path d="M-172 40 C-215 -60 -170 -140 -150 -130 C-150 -80 -160 -20 -156 50Z M172 40 C215 -60 170 -140 150 -130 C150 -80 160 -20 156 50Z" fill="#6B6F7D" ${S}/><path d="M-60 -196 q30 -40 60 -4 M-10 -198 q34 -36 60 4" fill=none ${S} stroke-width=7 /><path d="M-60 -150 q50 -24 100 -10" stroke="#fff" stroke-width=14 fill=none opacity=.6 stroke-linecap=round />
+ <ellipse cx=-66 cy=10 rx=32 ry=24 fill="#fff" ${S} stroke-width=7 /><ellipse cx=66 cy=10 rx=32 ry=24 fill="#fff" ${S} stroke-width=7 /><circle cx=-62 cy=14 r=13 fill="${N}"/><circle cx=62 cy=14 r=13 fill="${N}"/>
+ <path d="M-112 ${-50-10*mad} L-30 ${-34+18*mad} M112 ${-50-10*mad} L30 ${-34+18*mad}" stroke="#4A4E5C" stroke-width=26 stroke-linecap=round /><path d="M-20 60 q20 22 40 0" fill=none ${S}/><path d="M-70 104 q70 -44 140 0 q-70 14 -140 0z" fill="#6B6F7D" ${S}/><path d="M-36 146 q36 ${mad?-20:24} 72 0" fill=none ${S}/>`);
+const cap=(t,y=1690,f=C,o=N,z=78)=>T(540,y,z,t,f,o,26);
+const flame=(x,y,s,d=0)=>g(x,y,s,0,`<path d="M-110 0 C-150 -130 -60 -170 -80 -290 C-10 -250 0 -200 10 -170 C30 -240 20 -330 60 -390 C70 -270 160 -200 120 0Z" fill="${R}" stroke="#A8321F" stroke-width=8 /><path d="M-66 0 C-90 -90 -30 -110 -36 -180 C10 -140 20 -110 26 -100 C40 -140 40 -190 60 -220 C66 -140 104 -100 76 0Z" fill="${Y}"/><path d="M-30 0 C-40 -46 0 -60 6 -100 C30 -60 48 -40 36 0Z" fill="${C}"/>`);
+const bill=(x,y,s,r,t)=>g(x,y,s,r,`<g ${S}><path d="M-100 -20 C-190 -130 -260 -110 -290 -70 C-250 -70 -250 -50 -270 -30 C-220 -34 -220 -10 -234 8 C-180 0 -150 20 -100 30Z" fill="#fff"/><path d="M100 -20 C190 -130 260 -110 290 -70 C250 -70 250 -50 270 -30 C220 -34 220 -10 234 8 C180 0 150 20 100 30Z" fill="#fff"/><rect x=-130 y=-62 width=260 height=124 rx=10 fill="#8CC9A1"/></g><rect x=-114 y=-46 width=228 height=92 rx=6 fill=none stroke="#4A8468" stroke-width=5 /><text y=18 font-size=50 text-anchor=middle fill="${N}">${t}</text>`);
+const P=[
+()=>{ // 1 hook low front, slam envelope
+ return B(3,deep())+B(2,beam)+dust(18)+chair+bust({o:.55,w:.9,lid:.36,ba:0},540,790,-2)+desk(1500)
+ +limb('M230 1360 Q80 1500 250 1600 L372 1610',104,Y)+limb('M850 1360 Q1000 1500 830 1600 L710 1610',104,Y)+`<circle cx=232 cy=1365 r=55 fill="${Y}"/><circle cx=848 cy=1365 r=55 fill="${Y}"/>`
+ +`<ellipse cx=540 cy=1690 rx=330 ry=46 fill="#5E3519" opacity=.45 />`+envl(540,1600,1.35,-3)+hand(330,1590,.95,70)+hand(752,1590,.95,-70)
+ +[[330,1450,-40],[750,1450,40]].map(([x,y,r])=>g(x,y,1,r,`<path d="M0 0V-70" stroke="${C}" stroke-width=14 stroke-linecap=round />`)).join('')
+ +B(3,mug(80,1800,2.6)+g(1010,1800,1.5,-12,`<rect x=-160 y=-200 width=320 height=500 fill="#fff"/><path d="M-110 -120h200M-110 -60h200" stroke="${MD}" stroke-width=20 />`))+VG+cap('ทำไมคุณควรลาออก',300,Y,N,92)+cap('นี่คือเหตุผลว่า',190,C,N,70)},
+()=>{ // 2 OTS boss
+ return B(3,deep())+B(2,beam)+g(110,130,.88,0,chair+bust({o:0,w:.8,lid:.42,lx:12,ly:-6},540,800,3)+limb('M230 1360 Q150 1500 300 1580 L480 1590',104,Y)+limb('M850 1360 Q930 1500 780 1580 L600 1590',104,Y)+`<circle cx=232 cy=1365 r=55 fill="${Y}"/><circle cx=848 cy=1365 r=55 fill="${Y}"/>`+hand(540,1580,.9,0))+g(0,60,1,0,desk(1500))
+ +g(880,1560,1,5,`<rect x=-130 y=-120 width=260 height=230 rx=12 fill="${Y}" ${S}/><rect x=-104 y=-94 width=208 height=178 fill="#fff"/>`+[[-55,'#6B6F7D'],[5,N],[60,R]].map(([x,c],i)=>`<circle cx=${x} cy=${-20+i*8} r=28 fill="${SK}" stroke="${c}" stroke-width=9 /><path d="M${x-32} 84 q0 -54 32 -54 q32 0 32 54z" fill="${c}"/>`).join(''))+[[930,1330,1],[850,1230,.7],[985,1190,.55]].map(([x,y,s])=>g(x,y,s,8,`<path d="M0 40 C-90 -20 -50 -80 0 -36 C50 -80 90 -20 0 40Z" fill="${R}" ${S}/>`)).join('')
+ +B(3,`<path d="M-120 1920 C-120 1400 -40 1220 170 1180 C420 1200 520 1420 540 1920Z" fill="#3C4A73"/><path d="M60 1210 Q170 1260 280 1200 L260 1130 H80Z" fill="#fff"/><path d="M10 1010 C0 760 330 740 340 1000 C340 1130 280 1190 180 1190 C80 1190 14 1130 10 1010Z" fill="#EDB98C"/><path d="M6 1000 C0 900 40 850 60 860 C50 960 80 1090 270 1100 C310 1050 296 930 300 870 C350 900 360 1010 330 1090 C280 1180 70 1180 6 1000Z" fill="#6B6F7D"/>`)
+ +g(430,470,1,0,`<path d="M-330 -150 H330 Q370 -150 370 -110 V70 Q370 110 330 110 H-90 L-190 230 L-180 110 H-330 Q-370 110 -370 70 V-110 Q-370 -150 -330 -150Z" fill="#fff" ${S}/><text y=-40 font-size=66 text-anchor=middle fill="${N}">เราอยู่กันแบบ</text><text y=56 font-size=88 text-anchor=middle fill="${R}">ครอบครัว</text>`)+VG},
+()=>{ // 3 top down bed
+ let o=R2(0,0,1080,1920,'#2A3358')+[...Array(9)].map((_,i)=>`<path d="M0 ${i*220}H1080" stroke="#222A4A" stroke-width=10 />`).join('')+B(2,g(975,360,1.1,0,`<rect x=-150 y=-150 width=300 height=360 fill="#6E4A3A"/><circle r=74 fill="${Y}" opacity=.35 /><circle cx=-20 cy=120 r=48 fill="${C}" opacity=.5 />`));
+ o+=`<rect x=90 y=120 width=760 height=1900 rx=50 fill="#4C5A8C" ${S}/><rect x=150 y=230 width=640 height=470 rx=90 fill="#C9D3EE" ${S}/><path d="M200 300q60 40 40 110 M740 300q-50 50 -30 120 M220 640q50 -20 90 10" stroke="#9FADD6" stroke-width=9 fill=none stroke-linecap=round />`;
+ o+=head(470,520,1.12,-6,{o:0,w:.6,lid:.0,ly:6,lx:20});
+ o+=`<path d="M90 830 Q300 760 470 820 Q660 770 850 830 V1920 H90Z" fill="#5E6FA8" ${S}/><path d="M90 830 Q300 760 470 820 Q660 770 850 830 V950 Q660 890 470 940 Q300 880 90 950Z" fill="#DCE4F8" ${S}/>`+[...Array(12)].map((_,i)=>`<g transform="translate(${190+i%3*270} ${1090+Math.floor(i/3)*220}) rotate(${i*37})"><path d="M0 -34 L10 -10 L34 -10 L14 6 L22 32 L0 16 L-22 32 L-14 6 L-34 -10 L-10 -10Z" fill="${Y}" opacity=.7 /></g>`).join('')+`<path d="M300 1000q40 300 -20 700M640 980q-30 300 40 800" stroke="#465590" stroke-width=12 fill=none />`;
+ o+=limb('M640 1010 Q760 900 742 780',84,'#7F8FC6');
+ o+=`<rect width=1080 height=1920 fill="#0D1433" opacity=.28 />`+`<circle cx=700 cy=620 r=620 fill="url(#glow)" opacity=.42 />`;
+ o+=g(735,650,1,14,`<rect x=-85 y=-150 width=170 height=300 rx=26 fill="${N}" ${S}/><rect x=-70 y=-132 width=140 height=264 rx=14 fill="#EAF6FF"/>`)+hand(742,770,.8,0);
+ o+=g(560,1130,1,-3,`<rect x=-400 y=-120 width=800 height=240 rx=44 fill="#fff" ${S}/><circle cx=-310 cy=0 r=54 fill="#6B6F7D"/><text x=-230 y=-34 font-size=42 fill="#8790A5">หัวหน้า · 02:00 น.</text><text x=-230 y=52 font-size=74 fill="${N}">น้องนิ่ง ตื่นยัง 🙂</text>`);
+ return o+VG+cap('ทวงงานตอนตีสอง',1700,R,C)},
+()=>{ // 4 office fire wide
+ let o=B(2,deep())+R2(0,0,1080,1920,'#EF5B3F','opacity=.36')+B(3,flame(130,1200,2)+flame(900,1180,2.2)+flame(520,1050,1.5))+`<circle cx=540 cy=1000 r=900 fill="url(#fire)" opacity=.55 />`+B(4,`<ellipse cx=300 cy=120 rx=500 ry=170 fill="#3B3442"/><ellipse cx=860 cy=80 rx=460 ry=190 fill="#4A3F4C"/>`,'opacity=.85');
+ o+=flame(170,1480,1.2)+flame(930,1500,1.35);
+ o+=g(178,310,.67,0,chair+bust({o:0,w:.9,lid:.45},540,812,0)+limb('M230 1360 Q170 1540 330 1600 L440 1590',104,Y)+limb('M850 1360 Q960 1420 800 1290 L712 1180',104,Y)+mug(650,1130,1.25,'ชิล')+hand(730,1160,.85,-50)+hand(450,1590,.85,60));
+ o+=`<path d="M100 1370H980L1040 1440H40Z" fill="url(#wood)" ${S}/>`+R2(80,1440,60,400,'#8A5230',S)+R2(940,1440,60,400,'#8A5230',S)+R2(140,1440,800,190,'#A86B42',S)+R2(250,1240,190,130,'#DCE3EA',S)+`<path d="M740 1370 l10 -90 h130 l10 90z" fill="#fff" ${S}/>`+flame(815,1300,.42)+envl(560,1395,.34,0,'');
+ o+=B(3,flame(-10,2010,2.2)+flame(1080,2020,2.4))+[...Array(26)].map(()=>`<circle cx="${rnd()*1080}" cy="${rnd()*1500}" r="${4+rnd()*8}" fill="${rnd()>.5?Y:'#FFB27A'}"/>`).join('')+VG;
+ return o+cap('แค่ไฟไหม้ทุกวัน',1760,R,C)},
+()=>{ // 5 CU salary in
+ let o=R2(0,0,1080,1920,'#3E7C6B')+B(4,bokeh(24,[Y,'#8CFFC0','#fff']))+g(-216,-250,1.4,0,bust({o:.5,w:1.25,lid:.05,bl:-12,br:-12,ly:12},540,840,3));
+ o+=`<circle cx=540 cy=1300 r=780 fill="url(#gg)" opacity=.6 />`+[[150,520,1],[940,480,1.3],[900,900,.8],[120,980,.9],[250,330,.7]].map(([x,y,s])=>g(x,y,s,0,`<path d="M0 -70 Q8 -8 70 0 Q8 8 0 70 Q-8 8 -70 0 Q-8 -8 0 -70Z" fill="#fff"/>`)).join('');
+ o+=B(1,`<rect x=330 y=1290 width=420 height=800 rx=60 fill="${N}" ${S}/><rect x=380 y=1340 width=120 height=120 rx=34 fill="${HL}"/><circle cx=440 cy=1400 r=32 fill="#111a30"/>`+limb('M250 1700 L345 1640',74,SK)+limb('M250 1820 L345 1770',74,SK)+limb('M840 1700 L735 1620',74,SK));
+ return o+VG+g(540,260,1,-2,`<rect x=-440 y=-105 width=880 height=210 rx=44 fill="#fff" ${S}/><circle cx=-340 r=58 fill="#3FA66B"/><text x=-340 y=24 font-size=66 text-anchor=middle fill="#fff">฿</text><text x=-260 y=-20 font-size=44 fill="#8790A5">เงินเดือนเข้าแล้วจ้า</text><text x=-260 y=62 font-size=72 fill="#3FA66B">+18,000.00</text>`)},
+()=>{ // 6 money fly
+ let o='<g style="filter:grayscale(.92)">'+R2(0,0,1080,1920,'#A9DDF0')+B(3,`<ellipse cx=250 cy=330 rx=300 ry=90 fill="#fff"/><ellipse cx=830 cy=620 rx=320 ry=100 fill="#fff"/><path d="M0 1000V780H130V640H280V1000ZM760 1000V560H920V730H1080V1000Z" fill="#7FB6C6"/>`);
+ o+=`<path fill-rule=evenodd d="M0 0H1080V1920H0Z M150 130 V1180 H930 V130Z" fill="url(#wall)"/><rect x=150 y=130 width=780 height=1050 fill=none ${S} stroke-width=22 /><rect x=110 y=1180 width=860 height=44 fill="${C}" ${S}/><path d="M150 140 L-40 60 V1300 L150 1180Z M930 140 L1120 60 V1300 L930 1180Z" fill="#DDF3F5" opacity=.75 ${S}/>`;
+ 
+ o+=g(-40,570,1,-4,bust({o:.9,w:.9,lid:0,bl:-16,br:-16,ly:-14,lx:10},540,812,-6)+limb('M850 1360 Q960 1200 900 1000',104,Y)+hand(895,920,1.1,8)+limb('M240 1360 Q120 1240 150 1060',104,Y)+hand(150,980,1.1,-10));
+ return o+'</g>'+bill(600,430,.6,-12,'ค่าห้อง')+bill(420,660,.8,10,'ค่ารถ')+bill(800,800,1,-8,'ค่าบัตร')+B(2,bill(190,240,1.6,14,'ค่ากาแฟ'))+VG+cap('อ้าว... ออกแล้วค่ะ',1770,R,C,92)},
+()=>{ // 7 hero corridor
+ let o=R2(0,0,1080,1920,'#1F2A47');
+ o+=`<path d="M0 0L430 760V1080L0 1700Z" fill="#2F3E66"/><path d="M1080 0L650 760V1080L1080 1700Z" fill="#26335A"/><path d="M0 0H1080L650 760H430Z" fill="#1A2340"/><path d="M430 1080H650L1080 1700V1920H0V1700Z" fill="#46547F"/>`+[0,1,2].map(i=>{const a=[0,.45,.72][i],b=a+.17,X=q=>430*q,Yt=q=>250+570*q*.95,Yb=q=>1600-520*q;return`<path d="M${X(a)} ${Yt(a)}L${X(b)} ${Yt(b)}V${Yb(b)}L${X(a)} ${Yb(a)}Z M${1080-X(a)} ${Yt(a)}L${1080-X(b)} ${Yt(b)}V${Yb(b)}L${1080-X(a)} ${Yb(a)}Z" fill="#5B6FA6" stroke="#141c36" stroke-width=7 />`}).join('');
+ o=B(1,o)+B(4,`<circle cx=540 cy=880 r=330 fill="#FFE9A8"/>`)+`<path d="M540 880 L-200 1920H1280Z" fill="#FFE9A8" opacity=.22 />`+[...Array(9)].map((_,i)=>{const a=-2.9+i*.33;return`<path d="M540 880 L${540+1500*Math.cos(a)} ${880+1500*Math.sin(a)} L${540+1500*Math.cos(a+.1)} ${880+1500*Math.sin(a+.1)}Z" fill="#FFE9A8" opacity=.14 />`}).join('');
+ o+=`<path d="M430 1290 L380 1650 L500 1660 L545 1290Z" fill="${HL}" ${S}/><path d="M535 1290 L600 1760 L770 1740 L650 1290Z" fill="${HL}" ${S}/><path d="M370 1640 h136 l6 60 h-150z" fill="${R}" ${S}/><path d="M580 1740 h200 q50 120 -10 150 h-190 q-50 -50 0 -150z" fill="${R}" ${S}/><path d="M590 1850h180" stroke="#fff" stroke-width=16 />`;
+ o+=`<path d="M410 900 C250 1000 180 1220 120 1420 L330 1370 L420 1330 H660 L770 1370 L980 1400 C900 1220 830 1000 670 900Z" fill="${YD}" ${S}/>`+`<path d="M400 900 Q540 960 680 900 L690 1330 H390Z" fill="${Y}" ${S}/><path d="M480 910 L520 1330 H560 L600 910 Q540 940 480 910Z" fill="${C}" ${S}/><path d="M486 910L540 1130L594 910" stroke="${R}" stroke-width=11 fill=none /><rect x=506 y=1120 width=70 height=92 rx=9 fill="#fff" ${S}/>`;
+ o+=limb('M410 960 Q300 1080 320 1240',84,Y)+`<circle cx=322 cy=1262 r=46 fill="${SK}" ${S}/>`+limb('M670 960 Q800 1040 770 1180',84,Y)+envl(800,1240,.75,-14)+hand(770,1215,.75,-20)+head(540,700,.92,0,{o:0,w:.8,lid:.42,ba:1});
+ o+=`<path d="M-70 -4 L30 -4 L10 40 L-60 40Z M50 -4 H150 L140 40 H70Z" transform="translate(500 716)" fill="#111a30"/><path d="M440 712H640" stroke="#111a30" stroke-width=14 /><path d="M452 722l24 0M572 722l24 0" stroke="#fff" stroke-width=7 />`;
+ return o+B(3,`<path d="M-60 1920V1500Q60 1420 150 1560V1920Z" fill="#141c36"/>`)+dust(20)+VG+cap('พอกันทีค่ะ!',250,Y,N,110)},
+()=>{ // 8 eyes split
+ return `<clipPath id=ta><path d="M0 0H1080V860L0 1010Z"/></clipPath><clipPath id=tb><path d="M0 1010L1080 860V1920H0Z"/></clipPath><g clip-path="url(#ta)">${R2(0,0,1080,1100,Y)}${[...Array(20)].map((_,i)=>`<path d="M0 ${i*56}h${200+rnd()*200}M1080 ${20+i*56}h-${200+rnd()*200}" stroke="${YD}" stroke-width=12 />`).join('')}${head(540,470,3.1,-3,{o:0,lid:.4,ba:1})}<path d="M230 440 l90 -70 M690 440 l90 -70" stroke="#fff" stroke-width=26 stroke-linecap=round opacity=.9 /></g>
+ <g clip-path="url(#tb)">${R2(0,800,1080,1200,'#3C4A73')}${[...Array(20)].map((_,i)=>`<path d="M0 ${860+i*56}h${200+rnd()*200}M1080 ${880+i*56}h-${200+rnd()*200}" stroke="#2A3558" stroke-width=12 />`).join('')}${bossHead(540,1370,2.6,1,3)}</g><path d="M0 1010L1080 860" stroke="#fff" stroke-width=26 /><path d="M0 1010L1080 860" stroke="${R}" stroke-width=10 />`
+ +g(540,935,1,-8,`<path d="${[...Array(24)].map((_,i)=>{const r=i%2?200:130,a=i/24*6.283;return(i?'L':'M')+r*Math.cos(a)*1.3+' '+r*Math.sin(a)}).join('')}Z" fill="${R}" ${S}/><text y=34 font-size=104 text-anchor=middle fill="#fff">VS</text>`)+VG+cap('แล้วบอกไปเลยว่า...',1840)},
+()=>{ // 9 high angle tiny
+ let o=R2(0,0,1080,1920,'#51618F');for(let i=-9;i<10;i++)o+=`<path d="M${540+i*70} 0 L${540+i*230} 1920" stroke="#455480" stroke-width=8 />`;for(let j=0;j<11;j++)o+=`<path d="M0 ${j*j*17}H1080" stroke="#455480" stroke-width=8 />`;
+ o=B(1,o)+B(2,g(140,330,.8,0,plant(0,0,1.2))+`<rect x=800 y=0 width=280 height=360 fill="#6E4A3A"/><rect x=830 y=30 width=220 height=60 fill="${C}"/><rect x=830 y=130 width=220 height=60 fill="${Y}"/><rect x=830 y=230 width=220 height=60 fill="${R}"/>`);
+ o+=`<path d="M540 -300 L180 960 H900Z" fill="#FFF3C4" opacity=.2 /><ellipse cx=540 cy=905 rx=330 ry=110 fill="#FFF3C4" opacity=.4 /><ellipse cx=540 cy=912 rx=110 ry=30 fill="${N}" opacity=.4 />`;
+ o+=g(540,600,.62,0,limb('M-34 330 V470',50,HL)+limb('M34 330 V460',50,HL)+`<path d="M-66 500q0 -34 34 -34q30 0 30 34z M4 490q0 -34 34 -34q30 0 30 34z" fill="${R}" ${S}/><path d="M-116 370 C-124 210 -100 170 -46 160 H46 C100 170 124 210 116 370Z" fill="${Y}" ${S}/>`+head(0,0,.95,0,{o:.2,w:.7,lid:0,ly:-12,bl:-12,br:-12})+limb('M-88 220 Q-110 300 -20 306',50,Y)+limb('M88 220 Q110 300 20 306',50,Y)+`<circle cy=304 r=34 fill="${SK}" ${S}/>`)+envl(700,890,.32,20,'');
+ o+=g(878,470,.9,4,`<path d="M-170 -75H170Q200 -75 200 -45V45Q200 75 170 75H-90L-160 130L-140 75H-170Q-200 75 -200 45V-45Q-200 -75 -170 -75Z" fill="#fff" ${S}/><text y=20 font-size=54 text-anchor=middle fill="${N}">รับทราบค่ะ</text>`);
+ o+=B(2,`<path d="M0 1500 Q540 1390 1080 1500 V1920H0Z" fill="url(#wood)"/><path d="M130 1920 C130 1500 260 1330 540 1310 C820 1330 950 1500 950 1920Z" fill="#2C3860"/><path d="M340 1300 C320 1010 760 1010 740 1300 C740 1420 660 1480 540 1480 C420 1480 340 1420 340 1300Z" fill="#EDB98C"/><path d="M336 1290 C330 1190 360 1130 390 1140 C370 1290 440 1390 540 1390 C640 1390 710 1290 690 1140 C720 1130 750 1190 744 1290 C740 1420 660 1484 540 1484 C420 1484 340 1420 336 1290Z" fill="#6B6F7D"/>`);
+ return o+VG+cap('เดี๋ยวแก้ให้ค่ะ',1760,R,C)},
+()=>{ // 10 inside drawer
+ let o=B(3,R2(0,0,1080,1920,'#CFE6DA')+`<path d="M330 0H750L700 260H380Z" fill="#fff"/>`+bokeh(8,['#fff',Y]));
+ o+=g(-54,-160,1.1,0,bust({o:0,w:.9,lid:.5,ly:14},540,800,0))+limb('M950 1500 Q960 1200 800 1130',120,Y)+hand(745,1100,1.2,200)+envl(660,1220,1,8,'v.47');
+ o+=`<path fill-rule=evenodd d="M0 0H1080V1920H0Z M120 150 L70 1500 H1010 L960 150Z" fill="#6B4027"/><path d="M120 150H960L1010 1500H70Z" fill=none stroke="#3E2314" stroke-width=16 /><path d="M0 0L120 150M1080 0L960 150" stroke="#3E2314" stroke-width=12 />`+B(2,R2(130,150,820,60,'#3E2314','opacity=.5'));
+ const L=['v.46','v.45','final','final2','จริงละนะ','v.12','v.31','พอที','v.38','จริงๆ','v.7','สุดท้าย'];
+ [...L.keys()].reverse().forEach(i=>{const t=L[i];o+=envl(150+i%4*260+(i>7?40:0),1430+Math.floor(i/4)*150,.95,(i*53)%40-20,t)});
+ return o+B(3,envl(60,1890,1.9,14,'')+envl(1030,1880,1.9,-16,''))+`<rect width=1080 height=1920 fill="url(#vg)"/>`+VG+cap('พรุ่งนี้นะคะ',300,Y,N,100)}];
+function panel(i){const e=document.getElementById('s');e.innerHTML=DEF+P[i]()}
+</script>

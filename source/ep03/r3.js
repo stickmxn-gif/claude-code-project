@@ -1,0 +1,4 @@
+const{chromium}=require('playwright'),fs=require('fs');const D=fs.readFileSync('d3.json','utf8'),N=JSON.parse(D).N,m=process.argv[2];
+(async()=>{const b=await chromium.launch();const L=m=='t'?process.argv.slice(3).map(Number):[...Array(N).keys()].map(i=>i/30);fs.mkdirSync('f3',{recursive:true});let i=0;
+await Promise.all([0,1,2,3].map(async()=>{const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log(e.message));await p.goto('file://'+process.cwd()+'/ep3a.html');await p.evaluate(d=>{D3=JSON.parse(d);},D);await p.evaluate(()=>Promise.all([...document.fonts].map(f=>f.load())));
+while(i<L.length){const k=i++;const out=m=='t'?`e3/q${String(k).padStart(2,0)}.jpg`:`f3/${String(k).padStart(4,0)}.jpg`;if(m!='t'&&fs.existsSync(out))continue;await p.evaluate(t=>render3(t),L[k]);await p.screenshot({path:out,type:'jpeg',quality:94})}}));await b.close()})()

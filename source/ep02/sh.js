@@ -1,0 +1,1 @@
+const{chromium}=require('playwright');(async()=>{const b=await chromium.launch();for(const p of[0,1]){const g=await b.newPage({viewport:{width:1400,height:1000}});await g.goto('file://'+process.cwd()+`/s${p}.html`);await g.evaluate(()=>document.fonts.ready);await g.screenshot({path:`/home/user/ep02-storyboard-${p+1}.png`,fullPage:true})}await b.close()})()

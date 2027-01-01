@@ -1,0 +1,1 @@
+const{chromium}=require('playwright');(async()=>{const b=await chromium.launch();await Promise.all([0,1,2].map(async i=>{const p=await b.newPage({viewport:{width:1200,height:800}});await p.goto('file://'+__dirname+`/h${i}.html`);await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:`/home/user/ep05-3d-board-${i+1}.png`,fullPage:true})}));await b.close()})()

@@ -1,0 +1,14 @@
+.env
+.env.*
+*.key
+*.pem
+node_modules/
+__pycache__/
+*.pyc
+*.log
+# intermediate renders and mixes (rebuilt by the scripts)
+*.wav
+*.npy
+source/**/site/*.jpg
+source/**/o/
+source/**/q/

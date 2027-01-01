@@ -1,0 +1,17 @@
+const{chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1080}});p.on('pageerror',e=>console.log(e.message));await p.goto('file://'+process.cwd()+'/anim.html');await p.evaluate(()=>Promise.all([...document.fonts].map(f=>f.load())));
+await p.evaluate(()=>{const e=document.getElementById('s');e.setAttribute('height',1080);e.setAttribute('viewBox','0 0 1080 1080');
+const rays=(a,c,o=.5)=>`<rect width=1080 height=1080 fill="${a}"/>`+[...Array(14)].map((_,i)=>{const q=i*.4488;return`<path d="M540 520L${540+900*Math.cos(q)} ${520+900*Math.sin(q)}L${540+900*Math.cos(q+.2244)} ${520+900*Math.sin(q+.2244)}Z" fill="${c}" opacity="${o}"/>`}).join('');
+const ch=(hp,ex='',r=0)=>g(-81,-484,1.15,0,`<g>${torso}${shade}</g>`+head(540,812,1.12,r,hp)+ex);
+const arm=(x,y)=>limb(`M930 1420 L${x+20} ${y+90}`,96,Y);
+const mic=g(300,1075,1.15,12,`<rect x=-20 y=-60 width=40 height=130 rx=12 fill="${N}" ${S}/><path d="${fur}" fill="#8A93A6" ${S} stroke-width=7 />`)+limb('M150 1420 L282 1190',96,Y)+g(300,1075,1.15,12,`<rect x=-52 y=6 width=96 height=88 rx=36 fill="${SK}" ${S}/><path d="M6 24h34M8 46h34M6 68h30" ${S} stroke-width=6 />`);
+const glasses=`<g transform="translate(540 812) scale(1.12) translate(-540 -700)"><path d="M-70 -4 L30 -4 L10 40 L-60 40Z M50 -4 H150 L140 40 H70Z" transform="translate(500 716)" fill="#111a30"/><path d="M440 712H640" stroke="#111a30" stroke-width=14 /><path d="M452 722l24 0M572 722l24 0" stroke="#fff" stroke-width=7 /></g>`;
+const D=[['รับทราบค่ะ',R,C,()=>rays(MT,'#C9E3D8')+ch({o:.5,w:.95,lid:.38},mic)],
+['เก่งขึ้นนะคะ',N,C,()=>rays('#F27D5E','#F7987D')+ch({o:0,w:.9,lid:.4},arm(830,1060)+g(830,1070,1.05,6,fingers(1)),-2)],
+['นิ่งแต่เจ็บ',C,N,()=>rays('#33406E','#465590')+`<circle cx=540 cy=430 r=370 fill="#F7D678" filter="url(#b3)"/>`+ch({o:0,w:.8,lid:.42,ba:1},glasses,0)],
+['ลาออกพรุ่งนี้',R,C,()=>rays('#BFE3EE','#D9F0F6')+ch({o:0,w:.9,lid:.45,lx:12},arm(830,1090)+envl(815,1050,.8,10,'')+hand(850,1130,.95,-20),3)],
+['ออฟฟิศหน้าตาย',C,N,()=>rays('#FFB45C','#FFC987')+B(2,fl(120,1100,2,1)+fl(960,1100,2.1,2))+fl(150,1100,1.1,3)+fl(950,1100,1.2,4)+ch({o:0,w:.8,lid:.5},arm(800,1090)+mug(795,1075,1.1,'')+hand(868,1100,.85,-60))]];
+window.pf=(i,txt)=>{TT=1.3;const d=D[i];e.innerHTML=DEF+d[3]()+(txt?`<g id=nm>${T(0,0,150,d[0],d[1],d[2],34)}</g>`:'');if(txt){const n=document.getElementById('nm'),w=n.getBBox().width,k=Math.min(1.05,740/w);n.setAttribute('transform',`translate(540 890) scale(${k})`)}}});
+for(let i=0;i<5;i++){await p.evaluate(i=>pf(i,1),i);await p.screenshot({path:`/home/user/profile/profile-${i+1}.png`})}
+await p.evaluate(()=>pf(0,0));await p.screenshot({path:'/home/user/profile/profile-no-text.png'});
+const fs=require('fs');const U=i=>'data:image/png;base64,'+fs.readFileSync(`/home/user/profile/${i}.png`).toString('base64');
+await p.setViewportSize({width:1500,height:1130});await p.setContent(`<body style="margin:0;background:#fff;display:flex;flex-wrap:wrap;justify-content:center;gap:30px;padding:30px">${['profile-1','profile-2','profile-3','profile-4','profile-5','profile-no-text'].map(n=>`<div style="position:relative"><img src="${U(n)}" style="width:440px;border-radius:50%;display:block"><img src="${U(n)}" style="width:76px;border-radius:50%;position:absolute;right:0;bottom:0;border:5px solid #fff"></div>`).join('')}`);await p.screenshot({path:'/home/user/profile/preview.png'});await b.close()})()
