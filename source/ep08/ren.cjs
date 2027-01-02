@@ -1,4 +1,4 @@
-const{chromium}=require('playwright'),fs=require('fs'),{spawn}=require('child_process');const fo=n=>'data:font/woff2;base64,'+fs.readFileSync('node_modules/three/'+n).toString('base64');
+const{chromium}=require('playwright'),fs=require('fs'),{spawn}=require('child_process');const fo=n=>'data:font/woff2;base64,'+fs.readFileSync('fonts/'+n).toString('base64');
 const PLAN=fs.readFileSync('plan.json','utf8'),T=JSON.parse(PLAN).T;const js=['k2','defs','s2','eng','cat','d1','d2'].map(x=>fs.readFileSync(x+'.js','utf8')).join('\n').replace('__PLAN__',()=>PLAN);
 const html=`<meta charset=utf-8><style>@font-face{font-family:M;font-weight:600;src:url(${fo('mitr-thai-600-normal.woff2')});unicode-range:U+0E00-0E7F}@font-face{font-family:M;font-weight:600;src:url(${fo('mitr-latin-600-normal.woff2')})}body{margin:0;background:#333}svg{display:block;font-family:M;font-weight:600}</style><div id=d>กA</div><script>${js}</script>`;
 (async()=>{const b=await chromium.launch();const pg=async()=>{const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('ERR',e.message));await p.setContent(html);await p.evaluate(()=>document.fonts.ready);return p};

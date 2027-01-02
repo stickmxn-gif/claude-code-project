@@ -1,0 +1,1 @@
+{"name":"ep08-cat","private":true,"scripts":{"setup":"playwright install chromium","build":"node build.cjs"},"dependencies":{"playwright":"^1.63.0"}}

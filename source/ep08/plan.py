@@ -1,4 +1,5 @@
-# script -> cuts. seg = (speaker, spoken, caption, highlight). n narrator, c cat doctor, f fat cat, k second cat, h lead on tape
+# script -> cuts. python plan.py makes timings from an average speaking pace; voice.py replaces them with the real voice.
+# seg = (speaker, spoken, caption, highlight). n narrator, c cat doctor, f fat cat, k second cat, h lead on tape
 import json,re
 P=[[('n','มึงให้ข้าวแมวจร มาสามเดือน','มึงให้ข้าวแมวจร มา 3 เดือน',0)],
 [('n','เช้านี้ มันยื่นบิลให้มึง','เช้านี้ มันยื่นบิลให้มึง',1)],
@@ -27,18 +28,27 @@ P=[[('n','มึงให้ข้าวแมวจร มาสามเดื
 [('n','มึงเกือบร้องไห้','มึงเกือบร้องไห้',0)],[('n','แล้วมันก็ กดจับเวลา','แล้วมันก็ กดจับเวลา',0)],
 [('c','ขึ้นราคาแล้วนะ','“ขึ้นราคาแล้วนะ”',1)],[]]
 HOLD={1:.25,3:.35,4:.6,5:1.1,8:.35,10:.3,13:.25,15:.35,16:.5,17:.5,19:.55,20:.35,24:.6,26:1.0,27:.4,28:.4,29:.4,33:.6,34:.7,35:.45,36:.9,37:2.5}
-RATE=json.load(open('rate.json'))
-def est(s):return max(.45,len(re.sub(r'[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e ]','',s))/RATE)
-if __name__=='__main__':
+here=__import__('os').path.dirname(__import__('os').path.abspath(__file__))
+RATE=json.load(open(here+'/rate.json'))
+letters=lambda s:len(re.sub(r'[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e ]','',s))
+est=lambda s:max(.45,letters(s)/RATE)
+SEG=[(i,j)+tuple(x) for i,c in enumerate(P) for j,x in enumerate(c)]   # cut, index, speaker, spoken, caption, highlight
+talks=lambda i,j,v:v!='n' or (i,j) in((6,1),(15,1))                     # lines where a mouth on screen moves
+def build(dur,level=None):
+    """dur: seconds per line, in SEG order. level(k,frame): 0..1 voice level. Returns plan and the start of each line."""
     import math
-    T=[0.];cap=[];amp={};t=0.;L=[]
+    T=[0.];cap=[];amp={};L=[];at=[];k=0
     for i,c in enumerate(P):
-        t=T[-1]+.06;starts=[]
-        for v,s,cp,h in c:
-            d=est(s);a=round(t*30);b=round((t+d+.1)*30);cap.append([i,a,b,cp,h]);starts.append(round(t-T[-1],2))
-            if v!='n' or i==6 and h:
-                for f in range(a,b-3):amp[f]=round(abs(math.sin(f*.83))*.6+abs(math.sin(f*.37+1))*.4,2)
-            t+=d+.1
-        t+=HOLD.get(i,.12);cap and c and cap.__setitem__(-1,cap[-1][:2]+[round(t*30)]+cap[-1][3:]);T.append(round(t*30)/30);L.append(starts)
-    json.dump({'T':T,'cap':cap,'amp':[amp.get(f,0) for f in range(round(T[-1]*30)+80)],'S':L},open('plan.json','w'),ensure_ascii=False)
-    for i in range(len(P)):print(i,round(T[i],2),round(T[i+1]-T[i],2),L[i],[x[1] for x in P[i]])
+        t=T[-1]+.06;st=[]
+        for j,(v,s,cp,h) in enumerate(c):
+            d=dur[k];a=round(t*30);b=round((t+d+.1)*30);cap.append([i,a,b,cp,h]);st.append(round(t-T[-1],2));at.append(t)
+            if talks(i,j,v):
+                for f in range(a,b-3):amp[f]=round(level(k,f-a) if level else abs(math.sin(f*.83))*.6+abs(math.sin(f*.37+1))*.4,2)
+            t+=d+.1;k+=1
+        t+=HOLD.get(i,.12)
+        if c:cap[-1][2]=round(t*30)
+        T.append(round(t*30)/30);L.append(st)
+    json.dump({'T':T,'cap':cap,'amp':[amp.get(f,0) for f in range(round(T[-1]*30)+80)],'S':L},open('plan.json','w',encoding='utf8'),ensure_ascii=False)
+    return T,at
+if __name__=='__main__':
+    T,_=build([est(x[3]) for x in SEG]);print(len(P),'cuts',round(T[-1]+2.4,2),'s')

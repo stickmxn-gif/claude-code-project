@@ -1,10 +1,10 @@
-# EP.6 sound: one mood per shot + effects locked to the acting beats. Voice goes in later through v/*.wav
-import sys,json,subprocess,glob;sys.path[:0]=['../e3','../e4','../e5']
+# Sound: music by story block + effects locked to the actions. Uses voice.npy when it is there. Writes mix.wav
+import os,sys,json,subprocess,glob;sys.path[:0]=['lib']
 import numpy as np,music as M
 from music import *
 from music4 import dread,chase,frozen,busy,tender
 import music5 as Q
-SR=48000;PL=json.load(open('plan.json'));T2=PL['T'];END=2.4;T=T2[-1]+END;S=PL['S'];r=np.random.default_rng(6)
+SR=48000;PL=json.load(open('plan.json',encoding='utf8'));T2=PL['T'];END=2.4;T=T2[-1]+END;S=PL['S'];r=np.random.default_rng(6)
 def load(p):return np.frombuffer(subprocess.run(["ffmpeg","-nostdin","-v","error","-i",p,"-ac","1","-ar","48000","-f","f32le","-"],capture_output=True).stdout,np.float32).copy()
 db=lambda x:10**(x/20)
 def rms(x):
@@ -72,8 +72,7 @@ def glass():
     return y
 def scrape(d=.75):t=t_(d);return M.lp(r.normal(size=len(t)),900)*(.6+.4*np.sin(2*np.pi*23*t))*np.sin(np.pi*t/d)**.4
 K={}
-for d in('..','../e3','../e4','../e5'):
-    for p in glob.glob(d+'/fx/*.mp3'):K[p.split('/')[-1][:-4]]=p
+for p in glob.glob('fx/*.mp3'):K[os.path.basename(p)[:-4]]=p
 mus=np.zeros(int((T+3)*SR));z=np.zeros(int(T*SR))
 # music by story block: (from cut, offset, to cut, offset, mood, level)
 for a,ao,e,eo,fn,lv in [(0,0,4,0,sleuth,-26),(4,0,5,0,busy,-26),(6,0,9,0,Q.bossa,-27),(9,0,13,0,chase,-25.5),(13,S[13][1],15,0,sleuth,-27),(15,0,16,0,dread,-25),(16,.7,17,0,lambda k,TT:k.add(0,strings([45,52,57,64],TT,.01),.5),-26),

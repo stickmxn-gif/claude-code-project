@@ -12,3 +12,4 @@ __pycache__/
 source/**/site/*.jpg
 source/**/o/
 source/**/q/
+dist/
